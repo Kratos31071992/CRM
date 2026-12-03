@@ -1,0 +1,34 @@
+{% extends "_base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Потенциальные клиенты</h2>
+        {% if perms.leads.add_lead %}<a href="{% url 'leads:create' %}" class="btn btn-success">Создать</a>{% endif %}
+    </div>
+    <div class="card border-0 shadow-sm">
+        <ul class="list-group list-group-flush">
+            {% for lead in leads %}
+            <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                <div>
+                    <a href="{% url 'leads:detail' lead.pk %}" class="text-decoration-none link-dark d-block">{{ lead.full_name }}</a>
+                    <small class="text-secondary">{{ lead.advertisement.name }}</small>
+                </div>
+                <div class="d-flex gap-2">
+                    {% if perms.customers.add_customer %}
+                        {% if lead.customer %}
+                        <a href="{% url 'customers:detail' lead.customer.pk %}" class="btn btn-sm btn-outline-success">Активный клиент</a>
+                        {% else %}
+                        <a href="{% url 'customers:create' lead.pk %}" class="btn btn-sm btn-primary">Сделать активным</a>
+                        {% endif %}
+                    {% endif %}
+                    {% if perms.leads.delete_lead %}<a href="{% url 'leads:delete' lead.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>{% endif %}
+                </div>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-secondary">Потенциальные клиенты ещё не добавлены.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

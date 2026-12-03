@@ -1,0 +1,25 @@
+{% extends "_base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Рекламные кампании</h2>
+        <div class="d-flex gap-2">
+            {% if perms.advertisements.view_statistics %}<a href="{% url 'advertisements:statistic' %}" class="btn btn-outline-primary">Статистика</a>{% endif %}
+            {% if perms.advertisements.add_advertisement %}<a href="{% url 'advertisements:create' %}" class="btn btn-success">Создать</a>{% endif %}
+        </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <ul class="list-group list-group-flush">
+            {% for ad in ads %}
+            <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                <a href="{% url 'advertisements:detail' ad.pk %}" class="text-decoration-none link-dark">{{ ad.name }}</a>
+                {% if perms.advertisements.delete_advertisement %}<a href="{% url 'advertisements:delete' ad.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>{% endif %}
+            </li>
+            {% empty %}
+            <li class="list-group-item text-secondary">Рекламные кампании ещё не добавлены.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

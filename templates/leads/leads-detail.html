@@ -1,0 +1,25 @@
+{% extends "_base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="fw-bold mb-4">{{ object.full_name }}</h2>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <dl class="row mb-4">
+                <dt class="col-sm-3">Фамилия</dt><dd class="col-sm-9">{{ object.last_name }}</dd>
+                <dt class="col-sm-3">Имя</dt><dd class="col-sm-9">{{ object.first_name }}</dd>
+                <dt class="col-sm-3">Отчество</dt><dd class="col-sm-9">{{ object.middle_name|default:"—" }}</dd>
+                <dt class="col-sm-3">Телефон</dt><dd class="col-sm-9">{{ object.phone }}</dd>
+                <dt class="col-sm-3">Email</dt><dd class="col-sm-9"><a href="mailto:{{ object.email }}">{{ object.email }}</a></dd>
+                <dt class="col-sm-3">Рекламная кампания</dt><dd class="col-sm-9">{{ object.advertisement.name }}</dd>
+            </dl>
+            <div class="d-flex gap-2 flex-wrap">
+                {% if perms.leads.change_lead %}<a href="{% url 'leads:edit' object.pk %}" class="btn btn-primary">Редактировать</a>{% endif %}
+                {% if perms.customers.add_customer and not object.customer %}<a href="{% url 'customers:create' object.pk %}" class="btn btn-success">Сделать активным</a>{% endif %}
+                {% if perms.leads.delete_lead %}<a href="{% url 'leads:delete' object.pk %}" class="btn btn-outline-danger">Удалить</a>{% endif %}
+                <a href="{% url 'leads:list' %}" class="btn btn-outline-secondary">К списку</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "_base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="fw-bold mb-4">{{ object.lead.full_name }}</h2>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <dl class="row mb-4">
+                <dt class="col-sm-3">Телефон</dt><dd class="col-sm-9">{{ object.lead.phone }}</dd>
+                <dt class="col-sm-3">Email</dt><dd class="col-sm-9"><a href="mailto:{{ object.lead.email }}">{{ object.lead.email }}</a></dd>
+                <dt class="col-sm-3">Рекламная кампания</dt><dd class="col-sm-9">{{ object.lead.advertisement.name }}</dd>
+                <dt class="col-sm-3">Контракт</dt><dd class="col-sm-9">{% if perms.contracts.view_contract %}<a href="{% url 'contracts:detail' object.contract.pk %}">{{ object.contract.name }}</a>{% else %}{{ object.contract.name }}{% endif %}</dd>
+                <dt class="col-sm-3">Услуга</dt><dd class="col-sm-9">{{ object.contract.product.name }}</dd>
+                <dt class="col-sm-3">Сумма контракта</dt><dd class="col-sm-9">{{ object.contract.cost }} руб.</dd>
+                <dt class="col-sm-3">Период действия</dt><dd class="col-sm-9">{{ object.contract.start_date|date:"d.m.Y" }} — {{ object.contract.end_date|date:"d.m.Y" }}</dd>
+            </dl>
+            <div class="d-flex gap-2">
+                {% if perms.customers.change_customer %}<a href="{% url 'customers:edit' object.pk %}" class="btn btn-primary">Редактировать</a>{% endif %}
+                {% if perms.customers.delete_customer %}<a href="{% url 'customers:delete' object.pk %}" class="btn btn-outline-danger">Удалить</a>{% endif %}
+                <a href="{% url 'customers:list' %}" class="btn btn-outline-secondary">К списку</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

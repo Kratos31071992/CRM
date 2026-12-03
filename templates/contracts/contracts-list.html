@@ -1,0 +1,22 @@
+{% extends "_base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Контракты</h2>
+        {% if perms.contracts.add_contract %}<a href="{% url 'contracts:create' %}" class="btn btn-success">Создать</a>{% endif %}
+    </div>
+    <div class="card border-0 shadow-sm">
+        <ul class="list-group list-group-flush">
+            {% for contract in contracts %}
+            <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                <a href="{% url 'contracts:detail' contract.pk %}" class="text-decoration-none link-dark">{{ contract.name }}</a>
+                {% if perms.contracts.delete_contract %}<a href="{% url 'contracts:delete' contract.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>{% endif %}
+            </li>
+            {% empty %}
+            <li class="list-group-item text-secondary">Контракты ещё не добавлены.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

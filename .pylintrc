@@ -1,0 +1,26 @@
+[MASTER]
+ignore-paths=.*/migrations/*,.*/settings.py,.*/manage.py,.*/apps.py
+generated-members=objects
+
+[BASIC]
+good-names=app_name
+
+[MESSAGES CONTROL]
+disable=too-few-public-methods,
+        raw-checker-failed,
+        bad-inline-option,
+        locally-disabled,
+        file-ignored,
+        suppressed-message,
+        useless-suppression,
+        deprecated-pragma,
+        use-implicit-booleaness-not-comparison-to-string,
+        use-implicit-booleaness-not-comparison-to-zero,
+        use-symbolic-message-instead,
+        missing-module-docstring,
+        missing-class-docstring,
+        missing-function-docstring,
+        too-many-ancestors
+
+[FORMAT]
+max-line-length=100

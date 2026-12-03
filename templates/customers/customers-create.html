@@ -1,0 +1,18 @@
+{% extends "_base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="fw-bold mb-4">Перевод клиента в активные</h2>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body col-lg-7">
+            <p class="text-secondary">Потенциальный клиент: <strong>{{ lead.full_name }}</strong></p>
+            <form method="post">
+                {% csrf_token %}
+                {% include "_form.html" %}
+                <button type="submit" class="btn btn-primary">Сделать активным</button>
+                <a href="{% url 'leads:list' %}" class="btn btn-outline-secondary">Отмена</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "_base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="fw-bold mb-4">Статистика рекламных кампаний</h2>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Кампания</th><th>Лидов</th><th>Активных клиентов</th><th>Доход по контрактам</th><th>Доход / бюджет</th></tr></thead>
+                <tbody>
+                {% for ad in ads %}
+                <tr>
+                    <td>{% if perms.advertisements.view_advertisement %}<a href="{% url 'advertisements:detail' ad.pk %}" class="text-decoration-none">{{ ad.name }}</a>{% else %}{{ ad.name }}{% endif %}</td>
+                    <td>{{ ad.leads_count }}</td>
+                    <td>{{ ad.customers_count }}</td>
+                    <td>{{ ad.contracts_total }} руб.</td>
+                    <td>{% if ad.profit is None %}—{% else %}{{ ad.profit|floatformat:2 }}{% endif %}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-secondary">Рекламные кампании ещё не добавлены.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

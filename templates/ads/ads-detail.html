@@ -1,0 +1,22 @@
+{% extends "_base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="fw-bold mb-4">{{ object.name }}</h2>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <dl class="row mb-4">
+                <dt class="col-sm-3">Название</dt><dd class="col-sm-9">{{ object.name }}</dd>
+                <dt class="col-sm-3">Услуга</dt><dd class="col-sm-9">{{ object.product.name }}</dd>
+                <dt class="col-sm-3">Канал продвижения</dt><dd class="col-sm-9">{{ object.channel }}</dd>
+                <dt class="col-sm-3">Бюджет</dt><dd class="col-sm-9">{{ object.budget }} руб.</dd>
+            </dl>
+            <div class="d-flex gap-2">
+                {% if perms.advertisements.change_advertisement %}<a href="{% url 'advertisements:edit' object.pk %}" class="btn btn-primary">Редактировать</a>{% endif %}
+                {% if perms.advertisements.delete_advertisement %}<a href="{% url 'advertisements:delete' object.pk %}" class="btn btn-outline-danger">Удалить</a>{% endif %}
+                <a href="{% url 'advertisements:list' %}" class="btn btn-outline-secondary">К списку</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
